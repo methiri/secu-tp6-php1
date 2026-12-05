@@ -1,8 +1,8 @@
 
 <?php
 
-// Déclaration du tableau associatif etudiantsNote
-// Chaque clé représente un étudiant et chaque valeur sa moyenne.
+// Slide 57 : Déclaration d'un tableau associatif.
+// Chaque clé représente le nom d'un étudiant et chaque valeur sa note.
 $etudiantsNote = [
     "JOHN" => 9,
     "BOB" => 15.5,
@@ -10,9 +10,11 @@ $etudiantsNote = [
     "ROSIE" => 13
 ];
 
-// Fonction qui vérifie si un étudiant est admissible.
-// Retourne true si la note est supérieure ou égale à 10.
+// Slide 61 : Déclaration d'une fonction avec un paramètre.
+// Cette fonction vérifie si la note est supérieure ou égale à 10.
 function estAdmissible($note) {
+
+    // Slide 58 : Utilisation de l'opérateur de comparaison >=.
     return $note >= 10;
 }
 
@@ -22,42 +24,48 @@ function estAdmissible($note) {
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Étudiants - Notes</title>
+    <title>Etudiants - Notes</title>
 </head>
 <body>
 
-    <table id="table1" border="1">
+<table id="table1" border="1">
 
-        <tr>
-            <th>Etudiant</th>
-            <th>Note</th>
-        </tr>
+    <tr>
+        <th>Etudiant</th>
+        <th>Note</th>
+    </tr>
 
-        <?php
-        // Parcours du tableau associatif avec foreach.
-        foreach ($etudiantsNote as $etudiant => $note) {
+    <?php
 
-            // Vérification de l'admissibilité.
-            if (estAdmissible($note)) {
-                $couleur = "rgb(136,248,136)";
-            } else {
-                $couleur = "rgb(251,173,173)";
-            }
-        ?>
+    // Slide 60 : Utilisation de la boucle foreach
+    // pour parcourir le tableau associatif.
+    foreach ($etudiantsNote as $etudiant => $note) {
 
-            <tr class="row">
-                <td class="etud"><?php echo $etudiant; ?></td>
+        // Slide 61 : Appel de la fonction estAdmissible().
+        // Slide 59 : Utilisation d'une condition if / else.
+        if (estAdmissible($note)) {
 
-                <td class="note" style="background-color: <?php echo $couleur; ?>">
-                    <?php echo $note; ?>
-                </td>
-            </tr>
+            // Slide 58 : Affectation d'une valeur à une variable.
+            $couleur = "rgb(136,248,136)";
 
-        <?php
+        } else {
+
+            $couleur = "rgb(251,173,173)";
         }
-        ?>
 
-    </table>
+        // Slide 20 : Utilisation de echo pour générer du HTML.
+        echo "<tr class='row'>";
+
+        echo "<td class='etud'>$etudiant</td>";
+
+        echo "<td class='note' style='background-color: $couleur;'>$note</td>";
+
+        echo "</tr>";
+    }
+
+    ?>
+
+</table>
 
 </body>
 </html>

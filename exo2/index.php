@@ -1,7 +1,8 @@
 
 <?php
 
-// Déclaration du tableau associatif imbriqué $serveurs.
+// Slide 57 : Déclaration d'un tableau associatif.
+// Chaque serveur possède un tableau contenant son CPU, sa RAM et son statut.
 $serveurs = [
     "api-01"   => ["cpu" => 45, "ram" => 60, "status" => "1"],
     "api-02"   => ["cpu" => 92, "ram" => 78, "status" => "1"],
@@ -11,33 +12,35 @@ $serveurs = [
     "cache-01" => ["cpu" => 88, "ram" => 92, "status" => "1"]
 ];
 
-// Initialisation des variables statistiques.
+// Initialisation des variables utilisées pour le résumé.
 $totalOnline = 0;
 $sommeScores = 0;
 $meilleurScore = -1;
 $meilleurServeur = "";
 
-// Parcours du tableau associatif avec foreach.
+// Slide 60 : Utilisation de foreach pour parcourir le tableau associatif.
 foreach ($serveurs as $nom => $infos) {
 
+    // Slide 58 : Utilisation des opérateurs arithmétiques.
     // Calcul du score : 100 - (CPU + RAM) / 2.
     $score = 100 - ($infos["cpu"] + $infos["ram"]) / 2;
 
-    // Vérification du statut du serveur.
+    // Slide 59 : Condition pour compter les serveurs en ligne.
     if ($infos["status"] == "1") {
         $totalOnline++;
     }
 
-    // Calcul de la somme des scores.
+    // Slide 58 : Opérateur d'affectation additionnelle.
     $sommeScores += $score;
 
-    // Recherche du serveur ayant le meilleur score.
+    // Slide 59 : Condition pour rechercher le meilleur score.
     if ($score > $meilleurScore) {
         $meilleurScore = $score;
         $meilleurServeur = $nom;
     }
 }
 
+// Slide 61 : Utilisation des fonctions prédéfinies count() et round().
 // Calcul de la moyenne des scores.
 $moyScores = $sommeScores / count($serveurs);
 
@@ -49,7 +52,6 @@ $moyScores = $sommeScores / count($serveurs);
     <meta charset="UTF-8">
     <title>Monitoring des serveurs</title>
 </head>
-
 <body>
 
 <h2>Monitoring de serveurs</h2>
@@ -67,50 +69,56 @@ $moyScores = $sommeScores / count($serveurs);
 
     <?php
 
-    // Parcours des serveurs pour afficher leurs informations.
+    // Slide 60 : Deuxième boucle foreach pour afficher les serveurs.
     foreach ($serveurs as $nom => $infos) {
 
+        // Récupération des informations de chaque serveur.
         $cpu = $infos["cpu"];
         $ram = $infos["ram"];
         $status = $infos["status"];
 
-        // Calcul du score du serveur.
+        // Slide 58 : Calcul du score avec les opérateurs arithmétiques.
         $score = 100 - ($cpu + $ram) / 2;
 
-        // Détermination de l'état et de la couleur.
+        // Slide 59 : Conditions pour déterminer la couleur et l'état.
         if ($status == "0") {
 
             $couleur = "rgb(200,200,200)";
             $etat = "ATTENTION";
-            $statusTexte = "offline";
 
         } elseif ($cpu > 85 || $ram > 90) {
 
             $couleur = "rgb(255,180,180)";
             $etat = "CRITIQUE";
-            $statusTexte = "online";
 
         } elseif ($score >= 50) {
 
             $couleur = "rgb(180,255,180)";
             $etat = "OK";
-            $statusTexte = "online";
 
         } else {
 
             $couleur = "rgb(255,220,150)";
             $etat = "ATTENTION";
-            $statusTexte = "online";
         }
 
-        // Affichage de la ligne HTML avec sa couleur conditionnelle.
+        // Slide 20 : Utilisation de echo pour générer les lignes HTML.
         echo "<tr class='row' style='background-color: $couleur;'>";
 
         echo "<td class='serveur'>$nom</td>";
         echo "<td class='cpu'>$cpu</td>";
         echo "<td class='ram'>$ram</td>";
-        echo "<td class='status'>$statusTexte</td>";
-        echo "<td class='score'>$score</td>";
+
+        // Slide 59 : Condition pour afficher Online ou Offline.
+        if ($status == "1") {
+            echo "<td class='status'>online</td>";
+        } else {
+            echo "<td class='status'>offline</td>";
+        }
+
+        // Slide 61 : Utilisation de round() pour arrondir le score.
+        echo "<td class='score'>" . round($score, 2) . "</td>";
+
         echo "<td class='etat'>$etat</td>";
 
         echo "</tr>";
@@ -122,15 +130,18 @@ $moyScores = $sommeScores / count($serveurs);
 
 <h3>Résumé</h3>
 
-<p>Serveurs online :
+<p>
+    Serveurs online :
     <span id="total_online_servers"><?php echo $totalOnline; ?></span>
 </p>
 
-<p>Score moyen :
-    <span id="moy_scores"><?php echo round($moyScores, 1); ?></span>
+<p>
+    Score moyen :
+    <span id="moy_scores"><?php echo round($moyScores, 2); ?></span>
 </p>
 
-<p>Meilleur serveur :
+<p>
+    Meilleur serveur :
     <span id="best_serv">
         <?php echo $meilleurServeur . " (" . $meilleurScore . ")"; ?>
     </span>
